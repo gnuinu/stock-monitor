@@ -1,7 +1,7 @@
 # Java / Gradle
 backend/build/
 backend/.gradle/
-backend/src/main/resources/application.properties
+backend/application.properties
 backend/out
 *.class
 

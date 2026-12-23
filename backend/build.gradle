@@ -25,4 +25,6 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    // 테스트는 네트워크 없이 시뮬레이터로 돌린다.
+    environment 'MARKET_PROVIDER', 'simulated'
 }

@@ -51,7 +51,7 @@
 ```bash
 cd backend
 ./gradlew bootRun        # Windows: gradlew.bat bootRun
-# 기본: 시뮬레이터 (키 불필요). 실시세 연결은 아래 "데이터 소스" 참고
+# 기본: Yahoo 실시세 (키 불필요). 시뮬레이터로 바꾸는 법은 아래 "데이터 소스" 참고
 ```
 > Gradle Wrapper(`gradlew`/`gradlew.bat`)가 포함되어 있어 Gradle을 따로 설치하지 않아도 됩니다.
 
@@ -71,19 +71,19 @@ npm run dev
 
 | provider | 설명 | 키/계좌 필요 |
 |---|---|---|
-| `simulated` (기본값) | 종목별 시드 기반 일봉 히스토리 생성 + 실시간 틱 시뮬레이션. 네트워크 없이 항상 동작 | 없음 |
-| `yahoo` | **Yahoo Finance** 실시세 (국내 KRX + 미국). 공개 chart 엔드포인트 사용 | 없음 (키·계좌 불필요) |
+| `simulated` | 종목별 시드 기반 일봉 히스토리 생성 + 실시간 틱 시뮬레이션. 네트워크 없이 항상 동작 | 없음 |
+| `yahoo` (기본값) | **Yahoo Finance** 실시세 (국내 KRX + 미국). 공개 chart 엔드포인트 사용 | 없음 (키·계좌 불필요) |
 
-### Yahoo Finance 실시세 연결
+### 데이터 소스 바꾸기
 
-API 키도 계좌도 필요 없습니다. provider만 `yahoo`로 지정하면 됩니다. 아래 세 방법 중 하나를 쓰세요.
+기본값인 Yahoo 실시세는 API 키도 계좌도 필요 없어 그냥 실행하면 됩니다. 네트워크 없이 시뮬레이터로 돌리려면 아래 세 방법 중 하나를 쓰세요.
 
 **방법 1) 로컬 설정 파일 (권장 · OS 공통)**
 `backend/application.properties` 파일을 만들고 아래 내용을 넣으면 실행 시 자동 적용됩니다.
 이 파일은 `.gitignore`에 등록되어 커밋되지 않습니다.
 ```properties
-stockmonitor.market.provider=yahoo
-stockmonitor.market.refresh-ms=10000
+stockmonitor.market.provider=simulated
+stockmonitor.market.refresh-ms=3000
 ```
 그다음 그냥 실행:
 ```bash
@@ -94,8 +94,8 @@ cd backend
 **방법 2) 환경변수 — macOS / Linux**
 ```bash
 cd backend
-export MARKET_PROVIDER=yahoo
-export MARKET_REFRESH_MS=10000   # 과도한 호출 방지 (권장 10초 이상)
+export MARKET_PROVIDER=simulated
+export MARKET_REFRESH_MS=3000    # Yahoo 를 쓸 때는 10초(10000) 이상 권장
 ./gradlew bootRun
 ```
 
@@ -103,15 +103,15 @@ export MARKET_REFRESH_MS=10000   # 과도한 호출 방지 (권장 10초 이상)
 ```bat
 :: 명령 프롬프트(CMD) — 값 끝에 공백/주석을 붙이지 마세요
 cd backend
-set MARKET_PROVIDER=yahoo
-set MARKET_REFRESH_MS=10000
+set MARKET_PROVIDER=simulated
+set MARKET_REFRESH_MS=3000
 gradlew.bat bootRun
 ```
 ```powershell
 # PowerShell
 cd backend
-$env:MARKET_PROVIDER = "yahoo"
-$env:MARKET_REFRESH_MS = "10000"
+$env:MARKET_PROVIDER = "simulated"
+$env:MARKET_REFRESH_MS = "3000"
 .\gradlew.bat bootRun
 ```
 > Windows에는 `export`가 없습니다. CMD는 `set`, PowerShell은 `$env:` 를 사용합니다.
@@ -145,6 +145,6 @@ $env:MARKET_REFRESH_MS = "10000"
 ## 테스트
 
 ```bash
-cd backend && gradle test     # 서비스 스모크 테스트
+cd backend && ./gradlew test     # 서비스 스모크 테스트
 cd frontend && npm run build  # 타입체크 + 프로덕션 빌드
 ```
